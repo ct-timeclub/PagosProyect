@@ -1,0 +1,38 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Entornos virtuales
+venv/
+env/
+.Python
+*.env
+
+# Archivos de configuración de editores
+.vscode/
+.idea/
+*.swp
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de compilación
+build/
+dist/
+*.egg-info/
+
+# Archivos sensibles o locales
+pagosCSV.csv
+*.db
+
+# Archivos del sistema operativo
+*.bak
+*.tmp
+
+# Archivos de Render o de despliegue local
+instance/

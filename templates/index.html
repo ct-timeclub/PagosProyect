@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang=es>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title> Gestor de Pagos Algorithmics </title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            table th:first-child, table td:first-child 
+            {
+                display: none;
+            }
+            
+            table th:nth-child(4), table td:nth-child(4) 
+            {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container my-4">
+            <center><h1 class="mb-4" style="color:yellow"><span style="color: rebeccapurple">P</span>agos </h1></center>
+            {% if data %}                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <input type="text" id="filtro-alumno" placeholder="Filtrar por Alumno" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" id="filtro-grupo" placeholder="Filtrar por Grupo" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <select id="filtro-mes" class="form-select">
+                            <option value="">Filtrar por Mes </option>
+                            <option value="Enero">Enero </option>
+                            <option value="Febrero">Febrero </option>
+                            <option value="Marzo">Marzo </option>
+                            <option value="Abril">Abril </option>
+                            <option value="Mayo">Mayo </option>
+                            <option value="Junio">Junio </option>
+                            <option value="Julio">Julio </option>
+                            <option value="Agosto">Agosto </option>
+                            <option value="Septiembre">Septiembre </option>
+                            <option value="Octubre">Octubre </option>
+                            <option value="Noviembre">Noviembre </option>
+                            <option value="Diciembre">Diciembre </option>
+                        </select>
+                    </div>
+                </div>
+                <table class="table table-striped table-bordered table-hover table-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            {% for column in columns %}
+                                <th>{{ column }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                {% for item in row %}
+                                    {% set idx = loop.index0 %}
+                                    <td>
+                                        {% if (idx == 4 and (item == 0 or item == '0')) or (idx == 7 and (item == "")) or (idx == 6 and (item == "")) %}
+                                            <!-- No mostrar nada -->
+                                        {% else %}
+                                            {{ item }}
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-danger" style="color: yellow"><span style="color:rebeccapurple">No</span> hay datos disponibles</p>
+            {% endif %}
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () 
+    {        
+        const filtroAlumno = document.getElementById("filtro-alumno")
+        const filtroGrupo = document.getElementById("filtro-grupo")
+        const filtroMes = document.getElementById("filtro-mes")
+        const filas = document.querySelectorAll("tbody tr");
+        document.querySelectorAll("thead th")[5].textContent = "Mes";
+        
+        filtroAlumno.addEventListener("input", aplicarFiltros);
+        filtroGrupo.addEventListener("input", aplicarFiltros);
+        filtroMes.addEventListener("input", aplicarFiltros);
+
+        function aplicarFiltros()
+        {
+            const textoAlumno = filtroAlumno.value.toLowerCase();
+            const textoGrupo = filtroGrupo.value.toLowerCase();
+            const textoMes = filtroMes.value.toLowerCase();
+
+            var linea
+            for(linea of filas)
+            {
+                filtrar(linea, textoAlumno, textoGrupo, textoMes);
+            }
+        }
+
+        function filtrar(fila, textoAlumno, textoGrupo, textoMes)
+        {
+            const columnas = fila.querySelectorAll("td");
+
+            const alumno = columnas[1].textContent.toLowerCase();
+            const grupo = columnas[2].textContent.toLowerCase();
+            const mes = columnas[5].textContent.toLowerCase();
+
+            const textoFila = fila.textContent.toLowerCase();
+            
+            const cumpleAlumno = alumno.includes(textoAlumno);
+            const cumpleGrupo = grupo.includes(textoGrupo);
+            const cumpleMes = (textoMes == "" || textoMes == mes);
+
+            if(cumpleAlumno && cumpleGrupo && cumpleMes)
+            {
+                fila.style.display = "table-row";
+            }
+            else
+            {
+                fila.style.display = "none";
+            }
+        }
+    })
+    </script>
+</body>
+</html>
