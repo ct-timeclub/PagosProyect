@@ -7,5 +7,4 @@ class cargarDatos():
         df['Notas'] = df['Notas'].fillna('')
         data = df.values.tolist()
         columns = df.columns.tolist()
-        
         return data, columns
