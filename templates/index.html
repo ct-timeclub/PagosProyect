@@ -46,6 +46,69 @@
                         </select>
                     </div>
                 </div>
+                <!-- Botón para abrir el modal -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalAgregarPago">
+  Agregar Pago
+</button>
+
+<!-- Modal para agregar pago -->
+<div class="modal fade" id="modalAgregarPago" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">Agregar Pago</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+    <div class="modal-body">
+            <form id="formAgregarPago">
+                <div class="mb-3">
+                    <label for="inputAlumno" class="form-label">Alumno</label>
+                    <input type="text" class="form-control" id="inputAlumno" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputGrupo" class="form-label">Grupo</label>
+                    <input type="text" class="form-control" id="inputGrupo" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputMensualidad" class="form-label">Mensualidad</label>
+                    <input type="text" class="form-control" id="inputMensualidad" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputMes" class="form-label">Mes</label>
+                    <select class="form-select" id="inputMes" required>
+                    <option value="">Selecciona Mes</option>
+                    <option>Enero</option>
+                    <option>Febrero</option>
+                    <option>Marzo</option>
+                    <option>Abril</option>
+                    <option>Mayo</option>
+                    <option>Junio</option>
+                    <option>Julio</option>
+                    <option>Agosto</option>
+                    <option>Septiembre</option>
+                    <option>Octubre</option>
+                    <option>Noviembre</option>
+                    <option>Diciembre</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="inputMonto" class="form-label">Monto</label>
+                    <input type="number" class="form-control" id="inputMonto" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputFecha" class="form-label">Fecha</label>
+                    <input type="date" class="form-control" id="inputFecha" required>
+                </div>
+                <div class="mb-3">
+                    <label for="inputNotas" class="form-label">Notas</label>
+                    <textarea class="form-control" id="inputNotas"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Guardar Pago</button>
+                </form>
+            </div>
+            </div>
+        </div>
+    </div>
                 <table class="table table-striped table-bordered table-hover table-sm">
                     <thead class="table-dark">
                         <tr>
@@ -93,7 +156,7 @@
         {
             const textoAlumno = filtroAlumno.value.toLowerCase();
             const textoGrupo = filtroGrupo.value.toLowerCase();
-            const textoMes = filtroMes.value.toLowerCase();
+            const textoMes = filtroMes.value.toLowerCase().trim();
 
             var linea
             for(linea of filas)
@@ -108,13 +171,13 @@
 
             const alumno = columnas[1].textContent.toLowerCase();
             const grupo = columnas[2].textContent.toLowerCase();
-            const mes = columnas[5].textContent.toLowerCase();
+            const mes = columnas[5].textContent.toLowerCase().trim();
 
             const textoFila = fila.textContent.toLowerCase();
             
             const cumpleAlumno = alumno.includes(textoAlumno);
             const cumpleGrupo = grupo.includes(textoGrupo);
-            const cumpleMes = (textoMes == "" || textoMes == mes);
+            const cumpleMes = (textoMes === "" || mes.includes(textoMes));
 
             if(cumpleAlumno && cumpleGrupo && cumpleMes)
             {
@@ -127,5 +190,58 @@
         }
     })
     </script>
+    <script>
+    document.getElementById('formAgregarPago').addEventListener('submit', function(event) {
+        event.preventDefault(); // Detiene el envío normal del formulario
+
+        // Tomar los datos del formulario
+        const alumno = document.getElementById('inputAlumno').value;
+        const grupo = document.getElementById('inputGrupo').value;
+        const mensualidad = document.getElementById('inputMensualidad').value;
+        const mes = document.getElementById('inputMes').value;
+        const monto = document.getElementById('inputMonto').value;
+        const fecha = document.getElementById('inputFecha').value;
+        const notas = document.getElementById('inputNotas').value;
+
+        // Enviar los datos al backend usando fetch
+        fetch('/agregar-pago', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                alumno,
+                grupo,
+                mensualidad,
+                mes,
+                monto,
+                fecha,
+                notas
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Pago agregado exitosamente.');
+
+                // Opcional: Cerrar el modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalAgregarPago'));
+                modal.hide();
+
+                // Limpiar formulario
+                document.getElementById('formAgregarPago').reset();
+
+                // Opcional: recargar la página para ver el nuevo pago
+                location.reload(); // Puedes comentar esto si no quieres recargar
+            } else {
+                alert('⚠️ Error al guardar: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error en la petición:', error);
+            alert('⚠️ Ocurrió un error al conectar con el servidor.');
+        });
+    });
+</script>
 </body>
 </html>

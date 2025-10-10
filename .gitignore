@@ -28,6 +28,9 @@ dist/
 
 # Archivos sensibles o locales
 pagosCSV.csv
+archivo.json
+clientGoogleForAlgoPayments.json
+pagos.xlsx
 *.db
 
 # Archivos del sistema operativo
