@@ -6,13 +6,18 @@ import os
 app = Flask("app.py")
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "clave-secreta")
 
-# Crea la conexión con Google
+os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1' #para pruebas, quitar al mandar a producción.
+
 google_bp = make_google_blueprint(
-    client_id="XXXXXXXXXXXXXXXXXXXXXX",
-    client_secret="XXXXXXXXXXXXXXXXX",
-    scope=["profile", "email"],
-    redirect_url="/"
+    client_id="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    client_secret="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+    scope=[
+        "openid",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile"
+    ]
 )
+
 # Registra el blueprint de autenticación
 app.register_blueprint(google_bp, url_prefix="/login")
 
