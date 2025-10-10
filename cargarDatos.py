@@ -29,3 +29,11 @@ class cargarDatos():
         data = df.values.tolist()
         columns = df.columns.tolist()
         return data, columns
+    
+    def obtener_sheet():
+        scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+        creds = ServiceAccountCredentials.from_json_keyfile_name("archivo.json", scope)
+        client = gspread.authorize(creds)
+        HOJA_ID = "141MzPJyqVcsToQbpTjJsbVHB_sX5jfOZKoLciDPgm3o"
+        sheet = client.open_by_key(HOJA_ID).sheet1
+        return sheet
